@@ -1,0 +1,42 @@
+name: Build ExamPro APK
+
+on:
+  push:
+    branches:
+      - main  # Trigger build saat ada push ke branch main
+
+jobs:
+  build:
+    name: Build Flutter APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.16.0' # Gunakan versi stabil
+          channel: 'stable'
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Langkah ini opsional: Jika Anda menggunakan firebase_crashlytics dll
+      # - name: Setup Firebase (Jika ada file rahasia)
+      #   run: echo "${{ secrets.GOOGLE_SERVICES_JSON }}" > android/app/google-services.json
+
+      - name: Build APK
+        run: flutter build apk --release --split-per-abi
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: ExamPro-Release-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
