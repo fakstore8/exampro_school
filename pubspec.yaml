@@ -1,0 +1,38 @@
+name: exampro_school
+description: "A secure examination system for schools built with Flutter and Firebase."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.1.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase Core & Auth
+  firebase_core: ^2.24.2
+  firebase_auth: ^4.15.3
+  cloud_firestore: ^4.13.6
+
+  # Security & Device Features
+  device_info_plus: ^9.1.1      # Untuk Device Binding (ID Perangkat)
+  screen_protector: ^1.0.0      # Untuk Blokir Screenshot/Screen Record
+  trust_fall: ^2.0.0            # Untuk Deteksi HP Root/Jailbreak (Opsional)
+  
+  # UI & Icons
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Jika Anda memiliki logo sekolah, tambahkan di sini
+  # assets:
+  #   - assets/images/logo_sekolah.png
